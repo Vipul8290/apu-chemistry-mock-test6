@@ -1,0 +1,640 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>APU Chemistry Mock Test 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap">
+<style>
+/* Layout: calm exam-hall page. Sticky bar (timer + section tabs), question column left, numbered palette right. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eaeef4; --ink:#16202e; --muted:#566377; --line:#d5dce6;
+  --accent:#1f56c4; --accent-ink:#ffffff; --accent-soft:#e3ecfb;
+  --c1:#1f56c4;--c2:#0f8a8a;--c3:#c9731a;--c4:#7a4fb5;--c5:#6b7a90;
+  --ok:#17743f; --ok-soft:#e2f4e9; --bad:#b3261e; --bad-soft:#fbe7e5; --flag:#a8610a; --flag-soft:#fdf0dc;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-serif:'IBM Plex Serif',Georgia,'Times New Roman',serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1520; --surface:#162131; --surface-2:#1d2b3e; --ink:#e7edf5; --muted:#9bacc0; --line:#2b3a4f;
+    --accent:#7aa5ff; --accent-ink:#0b1424; --accent-soft:#1b2c4d;
+    --c1:#7aa5ff;--c2:#4fc3c3;--c3:#f0a352;--c4:#b69af0;--c5:#9bacc0;
+    --ok:#5ed08c; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1a18; --flag:#f0b25a; --flag-soft:#3a2a10;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1520; --surface:#162131; --surface-2:#1d2b3e; --ink:#e7edf5; --muted:#9bacc0; --line:#2b3a4f;
+  --accent:#7aa5ff; --accent-ink:#0b1424; --accent-soft:#1b2c4d;
+  --c1:#7aa5ff;--c2:#4fc3c3;--c3:#f0a352;--c4:#b69af0;--c5:#9bacc0;
+    --ok:#5ed08c; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1a18; --flag:#f0b25a; --flag-soft:#3a2a10;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+sub{font-size:.72em;line-height:0}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-weight:500}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-quiet{background:transparent}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Start */
+.start{max-width:780px;padding-block:44px 80px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.start h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.12;margin-top:10px;font-weight:600}
+.lede{margin-top:14px;color:var(--muted);max-width:60ch;font-size:1.05rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:28px 0;padding:18px 0;border-block:1px solid var(--line)}
+.facts div{min-width:0}
+.facts dt{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts dd{margin:2px 0 0;font-weight:500}
+.scroll-x{overflow-x:auto}
+.plan{width:100%;border-collapse:collapse;font-size:.95rem}
+.plan th,.plan td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.plan td:nth-child(2),.plan td:nth-child(3){white-space:nowrap}
+.notes{margin:24px 0 0;padding-left:20px;display:grid;gap:6px;max-width:64ch}
+.disclaimer{margin-top:20px;padding:12px 14px;background:var(--flag-soft);border-radius:6px;font-size:.92rem;max-width:64ch}
+.start-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.resume{margin-top:28px;padding:16px;background:var(--accent-soft);border-radius:6px;max-width:64ch}
+.resume p{margin-bottom:12px}
+.resume .row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Exam bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-block:8px}
+.brand{font-weight:600;flex:1 1 auto;min-width:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.timer{font-family:var(--font-mono);font-weight:600;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--bad)}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 100%;order:3;margin-inline:-4px;padding-inline:4px}
+.tab{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-weight:500;white-space:nowrap}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.tab .cnt{font-family:var(--font-mono);font-size:.8rem;margin-left:4px}
+@media (min-width:900px){.tabs{flex:0 1 auto;order:0}}
+
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding-block:24px 64px;align-items:start}
+@media (max-width:860px){.exam-grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+@media (max-width:480px){.card{padding:16px}}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;font-size:.88rem;color:var(--muted)}
+.flagbtn{min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;font-size:.88rem}
+.flagbtn.on{background:var(--flag-soft);border-color:var(--flag);color:var(--flag);font-weight:600}
+.passage{background:var(--surface-2);border-radius:6px;padding:16px 18px;margin-bottom:18px;font-family:var(--font-serif);line-height:1.75;max-width:72ch}
+.passage .plabel{font-family:var(--font-body);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.tbl-wrap{overflow-x:auto;margin-bottom:18px}
+.dt{border-collapse:collapse;min-width:260px;font-size:.95rem}
+.dt caption{caption-side:top;text-align:left;font-weight:600;padding-bottom:6px}
+.dt th,.dt td{border:1px solid var(--line);padding:8px 14px;text-align:left}
+.dt thead th{background:var(--surface-2);font-size:.82rem;letter-spacing:.04em}
+.dt tbody th{font-weight:500}
+.dt td.num{font-family:var(--font-mono);text-align:right;font-variant-numeric:tabular-nums}
+.gr{margin:0 0 18px;max-width:520px}
+.gr figcaption{font-weight:600;padding-bottom:8px}
+.gr-row{display:grid;grid-template-columns:92px minmax(0,1fr) 40px;align-items:center;gap:10px;padding:4px 0}
+.gr-l{font-size:.9rem;color:var(--muted)}
+.gr-t{height:20px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.gr-b{display:block;height:100%;background:var(--accent);border-radius:3px}
+.gr-v{font-family:var(--font-mono);font-weight:600;font-size:.9rem;text-align:right}
+.pie-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0 0 18px}
+.pie{width:160px;height:160px;border-radius:50%;flex:0 0 auto;border:1px solid var(--line)}
+.pie-leg{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.pie-leg li{display:flex;align-items:center;gap:10px}
+.pie-leg i{width:14px;height:14px;border-radius:3px;flex:0 0 auto}
+.pie-leg b{font-family:var(--font-mono);font-weight:600;margin-left:auto;padding-left:14px}
+.qtext{font-size:1.12rem;font-weight:500;line-height:1.5;margin-bottom:16px;max-width:68ch}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;min-width:0}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .key{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font-family:var(--font-mono);font-weight:600;font-size:.85rem;color:var(--muted)}
+.opt .txt{min-width:0;overflow-wrap:anywhere;padding-top:2px}
+.opt input:focus-visible + .key{outline:3px solid var(--accent);outline-offset:2px}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sel .key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qfoot{margin-top:14px;display:flex;justify-content:flex-start}
+.linkbtn{border:0;background:transparent;color:var(--accent);text-decoration:underline;padding:6px 0;min-height:36px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px);min-width:0}
+@media (max-width:860px){.side{position:static}}
+.side h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.pal-sec + .pal-sec{margin-top:16px}
+.pal-title{font-size:.88rem;font-weight:600;margin-bottom:8px}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pn{position:relative;min-height:40px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-family:var(--font-mono);font-weight:500;font-size:.88rem}
+.pn.ans{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pn.flag::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 2px var(--surface)}
+.pn.cur{outline:2px solid var(--ink);outline-offset:2px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:18px 0;font-size:.82rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;border:1px solid var(--line);flex:0 0 auto;position:relative}
+.sw.a{background:var(--accent);border-color:var(--accent)}
+.sw.f::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--flag)}
+.sw.c{outline:2px solid var(--ink);outline-offset:1px}
+.prog{font-size:.9rem;margin-bottom:12px}
+.side .btn{width:100%}
+
+/* Overlay */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(10,16,26,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dialog{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:22px;max-width:460px;width:100%}
+.dialog h2{font-size:1.25rem;margin-bottom:10px}
+.dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* Result */
+.result{padding-block:36px 80px}
+.result h1{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:600}
+.banner{margin-top:12px;padding:10px 14px;background:var(--flag-soft);border-radius:6px;max-width:64ch}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:20px}
+.score .big{font-family:var(--font-mono);font-weight:600;font-size:clamp(2.6rem,9vw,4rem);line-height:1}
+.score .pct{color:var(--muted);font-size:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;margin:24px 0;padding-block:16px;border-block:1px solid var(--line)}
+.stats dt{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stats dd{margin:2px 0 0;font-family:var(--font-mono);font-weight:600;font-size:1.3rem}
+.secbars{display:grid;gap:14px;max-width:640px}
+.secrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.secrow .track{grid-column:1 / -1;height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.secrow .fill{height:100%;background:var(--accent);border-radius:5px}
+.secrow .v{font-family:var(--font-mono);font-weight:600}
+.focus{margin-top:18px;max-width:64ch}
+.result-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.review-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 8px}
+.review-head h2{font-size:1.3rem}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{padding:20px 0;border-top:1px solid var(--line);max-width:760px}
+.rv-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px;font-size:.88rem;color:var(--muted)}
+.pill{padding:2px 10px;border-radius:999px;font-weight:600;font-size:.8rem}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.skip{background:var(--surface-2);color:var(--muted)}
+.rv details{margin-bottom:12px}
+.rv summary{cursor:pointer;color:var(--accent);min-height:32px}
+.rv .passage{margin-top:8px}
+.rv .opts .opt{cursor:default}
+.rv .opt:hover{border-color:var(--line)}
+.rv .opt.correct{background:var(--ok-soft);border-color:var(--ok)}
+.rv .opt.correct .key{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.rv .opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.rv .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.tag{display:block;font-size:.78rem;font-weight:600;margin-top:2px}
+.opt.correct .tag{color:var(--ok)}
+.opt.wrong .tag{color:var(--bad)}
+.expl{margin-top:12px;padding:12px 14px;background:var(--surface-2);border-radius:6px;font-size:.95rem}
+.expl b{font-weight:600}
+.empty{padding:24px 0;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+<main id="start" class="gut">
+  <div class="page start">
+    <p class="eyebrow">Practice paper · unofficial · hard level</p>
+    <h1>APU B.Sc. Chemistry Mock Test 2027 · Set 6</h1>
+    <p class="lede">Hard level, same as Sets 4 and 5, but the reading passages are essays on current issues (December 2026): the COP31 climate summit, Delhi air pollution and India's 300 GW clean-energy milestone. Quant and science questions also use their numbers.</p>
+
+    <dl class="facts">
+      <div><dt>Duration</dt><dd>3 hours</dd></div>
+      <div><dt>Questions</dt><dd>60, one at a time</dd></div>
+      <div><dt>Marking</dt><dd>1 mark each, no negative marking</dd></div>
+    </dl>
+
+    <div class="scroll-x">
+      <table class="plan">
+        <thead><tr><th scope="col">Section</th><th scope="col">Questions</th><th scope="col">Numbers</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><td>Reading Comprehension</td><td>20</td><td>1–20</td><td>Three current-issue essays (COP31, Delhi air, India clean energy), grammar, vocabulary, paragraph completion, sentence order</td></tr>
+          <tr><td>Quantitative Reasoning</td><td>20</td><td>21–40</td><td>Percentages and percentage points, ratio, mean and median from a table, trains, alligation, time and work, probability, mensuration, permutations, series, syllogism</td></tr>
+          <tr><td>Domain 3: Science</td><td>20</td><td>41–60</td><td>Mole and mass of CO₂, SO₂ and water, pH and acid rain, polymers, electrical energy and cost, heating, wind energy, acceleration, fertilisers, pH table, bar graph, pie chart, experiment</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="notes">
+      <li>Move between sections freely and change answers until you submit.</li>
+      <li>Mark a question for review and it gets an amber dot in the palette.</li>
+      <li>Keys: 1 to 4 pick an answer, left and right arrows change question.</li>
+      <li>Progress and the timer are saved in this browser, so a refresh will not reset them.</li>
+      <li>After submitting you get a section-wise score and an explanation for every question.</li>
+    </ul>
+
+    <p class="disclaimer">These are original practice questions written from the exam pattern, not past APU papers. The 1-mark scheme is a practice assumption. Check the official APU website for the latest rules and sample papers.</p>
+
+    <div id="resumeBox" class="resume" hidden>
+      <p id="resumeText"></p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" id="resumeBtn">Resume test</button>
+        <button type="button" class="btn" id="freshBtn">Start a new test</button>
+      </div>
+    </div>
+
+    <div class="start-actions" id="startActions">
+      <button type="button" class="btn btn-primary" id="startBtn">Start the 3-hour test</button>
+    </div>
+  </div>
+</main>
+
+<div id="exam" hidden>
+  <header class="bar">
+    <div class="gut">
+      <div class="page bar-in">
+        <div class="brand">APU Chemistry Mock 6<small id="ansCount"></small></div>
+        <div class="timer" id="timer" role="timer" aria-label="Time left">3:00:00</div>
+        <button type="button" class="btn btn-primary" id="submitBtn">Submit</button>
+        <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+      </div>
+    </div>
+  </header>
+  <div class="gut">
+    <div class="page exam-grid">
+      <section aria-label="Question">
+        <div class="card" id="qCard"></div>
+        <div class="nav">
+          <button type="button" class="btn" id="prevBtn">Previous</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+        </div>
+      </section>
+      <aside class="side card" aria-label="Question palette">
+        <h2>Question palette</h2>
+        <div id="pal"></div>
+        <div class="legend">
+          <span><i class="sw a"></i>Answered</span>
+          <span><i class="sw"></i>Not answered</span>
+          <span><i class="sw f"></i>Marked</span>
+          <span><i class="sw c"></i>Current</span>
+        </div>
+        <button type="button" class="btn" id="submitBtn2">Submit test</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<main id="result" class="gut" hidden>
+  <div class="page result">
+    <p class="eyebrow">APU B.Sc. Chemistry Mock Test · Set 6</p>
+    <h1>Your result</h1>
+    <p class="banner" id="autoBanner" hidden>Time ran out, so the test was submitted automatically.</p>
+    <div class="score"><span class="big" id="scoreBig"></span><span class="pct" id="scorePct"></span></div>
+    <dl class="stats" id="stats"></dl>
+    <div class="secbars" id="secBars"></div>
+    <p class="focus" id="focusLine"></p>
+    <div class="result-actions">
+      <button type="button" class="btn btn-primary" id="retakeBtn">Take the test again</button>
+    </div>
+    <div class="review-head">
+      <h2>Review every question</h2>
+      <div class="filters" id="filters">
+        <button type="button" data-f="all" class="on">All</button>
+        <button type="button" data-f="bad">Wrong</button>
+        <button type="button" data-f="skip">Skipped</button>
+      </div>
+    </div>
+    <div id="review"></div>
+  </div>
+</main>
+
+<div id="confirm" class="overlay" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <div class="dialog">
+    <h2 id="cTitle">Submit the test?</h2>
+    <p id="cBody"></p>
+    <div class="row">
+      <button type="button" class="btn" id="keepBtn">Keep working</button>
+      <button type="button" class="btn btn-primary" id="doSubmit">Submit now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECTIONS=[
+  {name:`Reading Comprehension`,short:`Reading`,from:0,to:19},
+  {name:`Quantitative Reasoning`,short:`Quant`,from:20,to:39},
+  {name:`Domain 3: Science`,short:`Science`,from:40,to:59}
+];
+const PASSAGES={
+  cop31:{title:`Essay 1 · Climate talks in Antalya`,text:`The UN climate summit that ended in Antalya, Türkiye, on 21 November 2026 will be remembered partly for what it did not do. Delegates failed to agree on the "cover decision", the summary text that the host presidency hoped would tie the whole conference together, and the failure slowed several other items. Yet the meeting was not empty. Countries extended the Just Transition Work Programme by three years, began putting to use a set of 59 indicators for measuring how well communities are adapting to climate change, and launched the second Global Stocktake, a review of progress whose result is due in 2028. Outside the formal talks, a group of countries representing about half of the world's economy backed a goal of raising the share of electricity in final energy use to 35 per cent by 2035. The International Energy Agency estimates that if these pledges are kept, the global rate would rise from 23 per cent to over 33 per cent. A pattern is becoming familiar here: where every nation must agree, progress is slow, and where willing groups act together, it is faster but also easier to abandon. The real test of Antalya will not be the text it produced but whether the pledges turn into power lines, charging points and factories.`},
+  delhi:{title:`Essay 2 · Why Delhi's air stays bad`,text:`Every winter the same question returns to Delhi: why does the air turn so bad, and why do the measures meant to stop it seem to work so little? The usual answer is stubble burning in neighbouring states, and farm fires are indeed a visible cause. But the numbers tell a more complicated story. A report by the Centre for Research on Energy and Clean Air found that Delhi's PM2.5 averaged 249 micrograms per cubic metre in November 2024, the highest November level since 2017, even though crop fires that year were fewer. Stubble burning contributed about 19 per cent of the city's PM2.5 on average during the month, while transport alone contributed more than 20 per cent. The Graded Response Action Plan, which brings in curbs such as construction bans as air quality worsens, is an emergency tool. The report called its effect on the ground questionable and said that its strictest stages came late. Its authors argue that emergency rules must be backed by a long-term plan that covers the whole airshed, not only one city, and every month of the year. A city cannot clear its air in November if it ignores its vehicles, industries and dust in March.`},
+  gw:{title:`Essay 3 · India's 300 GW milestone`,text:`In August 2026, India announced that its non-fossil power capacity had crossed 300 gigawatts. That is more than 54 per cent of its total installed capacity and over 60 per cent of the 500 GW target set for 2030. Solar alone accounts for about 165 GW, and a record 55.29 GW of non-fossil capacity was added in 2025–26. It is an impressive figure, but it needs careful reading. Capacity is the most electricity a plant could produce at its best, whereas generation is what it actually produces. A coal plant can run day and night, but a solar plant produces nothing after sunset and less on cloudy days. As a result, a source can have a large share of capacity and a smaller share of the electricity people actually use. This does not make the milestone hollow. It means that the next challenge is not only to add panels and turbines but also to build the storage, grids and flexible demand that deliver clean power when it is needed.`}
+};
+const TABLES={
+  delhi:{caption:`Delhi: average PM2.5 in November (µg/m³), as reported by CREA`,head:[`Year`,`PM2.5 (µg/m³)`],rows:[[`2016`,`254`],[`2017`,`248`],[`2018`,`200`],[`2019`,`204`],[`2020`,`214`],[`2021`,`238`],[`2022`,`181`],[`2023`,`241`],[`2024`,`249`]]},
+  ph:{caption:`pH of rainwater at four places (a student's readings)`,head:[`Place`,`pH`],rows:[[`A`,`5.6`],[`B`,`4.6`],[`C`,`3.6`],[`D`,`6.6`]]}
+};
+const GRAPHS={
+  perkm:{caption:`CO₂ emitted per km by four kinds of car (illustrative values, g/km)`,data:[[`Petrol`,120],[`Diesel`,110],[`CNG`,90],[`Electric`,60]]},
+  mix:{type:'pie',caption:`Electricity generation of a state (illustrative)`,data:[[`Coal`,55],[`Solar`,20],[`Wind`,10],[`Hydro`,10],[`Gas`,5]]}
+};
+const Q=[
+/* ---------- Section 1: Reading Comprehension (1-20) ---------- */
+{s:0,p:'cop31',q:`Which statement best expresses the main idea of the essay?`,o:[`The summit achieved nothing because the cover decision failed.`,`The summit failed to agree one key text but made partial progress, and what matters now is whether pledges are carried out.`,`Only countries representing half the world's economy should negotiate climate deals.`,`Electrification is not a useful climate goal.`],a:1,e:`The essay says the summit failed on the cover decision, lists real progress, and ends by saying the test is whether pledges turn into actual infrastructure.`},
+{s:0,p:'cop31',q:`Which of the following did the summit fail to do?`,o:[`Extend the Just Transition Work Programme`,`Launch the second Global Stocktake`,`Begin putting the 59 adaptation indicators to use`,`Agree on the cover decision`],a:3,e:`The first sentences say delegates failed to agree on the cover decision. The other three are listed as things the countries did.`},
+{s:0,p:'cop31',q:`According to the International Energy Agency estimate in the essay, by about how many percentage points would the global electrification rate rise if the pledges are kept?`,o:[`10`,`23`,`33`,`35`],a:0,e:`The rate would rise from 23% to over 33%, which is a rise of about 10 percentage points. The 35% figure is the goal, not the rise.`},
+{s:0,p:'cop31',q:`The author's remark that action by "willing groups" is "faster but also easier to abandon" suggests that such coalitions:`,o:[`are always larger than formal talks.`,`never keep their promises.`,`can move quickly but are less binding than agreements all nations sign.`,`are controlled by the host presidency.`],a:2,e:`Willing groups do not need everyone's agreement, so they act faster, but nothing forces them to continue.`},
+{s:0,p:'cop31',q:`In the essay, "pledges" most nearly means:`,o:[`loans`,`formal promises`,`penalties`,`reports`],a:1,e:`A pledge is a formal promise to do something.`},
+
+{s:0,p:'delhi',q:`Which statement best expresses the main idea of the essay?`,o:[`Stubble burning is the only cause of Delhi's winter pollution.`,`Delhi's pollution has many sources, so emergency measures must be backed by a long-term plan that runs through the year.`,`Delhi's air has improved steadily since 2017.`,`The Graded Response Action Plan has solved the problem.`],a:1,e:`The essay shows that stubble burning is only part of the problem, calls the emergency plan limited, and ends by asking for year-round, airshed-wide action.`},
+{s:0,p:'delhi',q:`Which statement about November 2024 is supported by the essay?`,o:[`Stubble fires were more numerous than in any earlier year.`,`Stubble burning caused most of the PM2.5.`,`PM2.5 averaged 249 µg/m³, the highest November level since 2017.`,`The Graded Response Action Plan prevented every severe day.`],a:2,e:`The essay says PM2.5 averaged 249 µg/m³, the highest November level since 2017, even though crop fires were fewer. Stubble burning gave only about 19%.`},
+{s:0,p:'delhi',q:`The last sentence ("A city cannot clear its air in November if it ignores … dust in March") suggests that:`,o:[`pollution happens only in March.`,`vehicles and industries do not matter in winter.`,`dust is a bigger problem than stubble burning.`,`pollution has sources that act all year, so solutions must work all year.`],a:3,e:`The sentence contrasts November with March to show that the causes do not switch off, so the remedy must also be year-round.`},
+{s:0,p:'delhi',q:`The author's attitude to the Graded Response Action Plan is best described as:`,o:[`enthusiastic`,`hostile`,`indifferent`,`a limited emergency tool that is not enough on its own`],a:3,e:`The essay calls it an emergency tool, quotes the report's doubt about its effect, and says it must be backed by a long-term plan.`},
+{s:0,p:'delhi',q:`In the essay, "questionable" most nearly means:`,o:[`open to doubt`,`very effective`,`impossible to measure`,`illegal`],a:0,e:`If the effect on the ground is "questionable", it is open to doubt.`},
+
+{s:0,p:'gw',q:`Which statement best expresses the main idea of the essay?`,o:[`India has not really added any clean power.`,`Solar plants are better than coal plants in every way.`,`The 300 GW milestone is real, but capacity differs from generation, so storage and grids are the next challenge.`,`The 2030 target of 500 GW has already been reached.`],a:2,e:`The essay welcomes the milestone, explains the difference between capacity and generation, and ends with the need for storage, grids and flexible demand.`},
+{s:0,p:'gw',q:`According to the essay, "capacity" means:`,o:[`the electricity a plant actually produces in a year.`,`the most electricity a plant could produce at its best.`,`the money spent on building the plant.`,`the number of plants in the country.`],a:1,e:`The essay defines capacity as the most electricity a plant could produce at its best, and generation as what it actually produces.`},
+{s:0,p:'gw',q:`Why can a source have a larger share of capacity than of the electricity actually generated?`,o:[`Its plants are always switched off.`,`It is more expensive than other sources.`,`Its plants are very small.`,`It does not produce at its best all the time, for example solar at night.`],a:3,e:`The essay says a solar plant produces nothing after sunset and less on cloudy days, so its generation falls below what its capacity suggests.`},
+{s:0,p:'gw',q:`How much more non-fossil capacity must India add to reach the 2030 target, according to the figures in the essay?`,o:[`200 GW`,`165 GW`,`500 GW`,`55 GW`],a:0,e:`Target 500 GW minus 300 GW already installed = 200 GW.`},
+
+{s:0,q:`Choose the correct option to complete the sentence.<br><br>By the time the summit closed, the delegates ___ on most of the items.`,o:[`agreed`,`had agreed`,`have agreed`,`were agreeing`],a:1,e:`"By the time" with a past event (the summit closed) needs the past perfect for the earlier action: "had agreed".`},
+{s:0,q:`Choose the word that best completes the sentence.<br><br>The talks ended ___ a final agreement, although some progress was made.`,o:[`without`,`besides`,`instead`,`despite`],a:0,e:`"Ended without a final agreement" is the correct phrase. "Despite" would need a following noun that the talks went on in spite of, and does not fit.`},
+{s:0,q:`Choose the word closest in meaning to "incremental".`,o:[`sudden`,`harmful`,`happening in small steps`,`unnecessary`],a:2,e:`Incremental means increasing gradually, in small steps.`},
+{s:0,q:`Choose the word opposite in meaning to "consensus".`,o:[`agreement`,`opinion`,`decision`,`disagreement`],a:3,e:`Consensus means general agreement. Its opposite is disagreement.`},
+{s:0,q:`Select the sentence that best completes the paragraph.<br><br><em>Rooftop solar panels make electricity only in daylight. Most homes use more electricity in the evening, after the sun has set.</em>`,o:[`So rooftop solar is of no use at all.`,`Batteries or other sources are therefore needed to match supply with demand.`,`Electricity is never used in the evening.`,`Homes should stop using electricity at night.`],a:1,e:`The problem is a mismatch between when power is made and when it is used, so the natural conclusion is that storage or other sources are needed.`},
+{s:0,q:`Arrange the sentences in the correct order.<br><br><b>P.</b> As a result, the smoke hangs over the city for days.<br><b>Q.</b> After the rice harvest, many farmers burn the leftover straw.<br><b>R.</b> The smoke is full of fine particles.<br><b>S.</b> In winter, cold and still air prevents it from rising and spreading.`,o:[`Q – S – R – P`,`R – Q – S – P`,`Q – R – S – P`,`S – Q – R – P`],a:2,e:`Burning (Q), the smoke (R), the winter air (S, "it" refers to the smoke), and the result (P).`},
+
+/* ---------- Section 2: Quantitative Reasoning (21-40) ---------- */
+{s:1,q:`India's non-fossil power capacity crossed 300 GW in August 2026, over 54% of total installed capacity. Assuming it is exactly 54%, the total installed capacity is closest to:`,o:[`540 GW`,`570 GW`,`556 GW`,`600 GW`],a:2,e:`Total = 300 ÷ 0.54 = 555.6 GW, which is closest to 556 GW.`},
+{s:1,q:`The target is 500 GW of non-fossil capacity by 2030. If India adds 50 GW every year starting from 300 GW, in how many years will it reach 500 GW?`,o:[`3 years`,`5 years`,`6 years`,`4 years`],a:3,e:`Needed = 500 − 300 = 200 GW. At 50 GW a year, 200 ÷ 50 = 4 years.`},
+{s:1,q:`Solar capacity is about 165 GW out of 300 GW of non-fossil capacity. What percentage of the non-fossil capacity is solar?`,o:[`55%`,`45%`,`50%`,`60%`],a:0,e:`165 ÷ 300 × 100 = 55%.`},
+{s:1,q:`Government export finance for net-zero projects was reported as about USD 376 billion, a rise of 58% on the previous year. What was it a year earlier, to the nearest billion?`,o:[`USD 220 billion`,`USD 250 billion`,`USD 218 billion`,`USD 238 billion`],a:3,e:`Last year's amount = 376 ÷ 1.58 = 237.97, about USD 238 billion. (Taking 58% of 376 and subtracting would be wrong.)`},
+{s:1,q:`A bank plans to spend EUR 30 billion on adaptation over five years (2026–2030) in the ratio 1 : 2 : 3 : 4 : 5 from the first year to the last. How much is spent in the final year?`,o:[`EUR 10 billion`,`EUR 6 billion`,`EUR 8 billion`,`EUR 12 billion`],a:0,e:`Total parts = 1 + 2 + 3 + 4 + 5 = 15. One part = 30 ÷ 15 = 2 billion. Final year = 5 × 2 = EUR 10 billion.`},
+{s:1,q:`The global electrification rate could rise from 23% to 33%. What are the rise in percentage points and the relative (percentage) increase?`,o:[`10 points and 10%`,`43.5 points and 10%`,`10 points and 43.5%`,`33 points and 23%`],a:2,e:`The rise is 33 − 23 = 10 percentage points. The relative increase is 10 ÷ 23 × 100 = 43.5%.`},
+{s:1,t:'delhi',q:`Look at the table. In which pair of consecutive years was the percentage increase in Delhi's November PM2.5 the greatest?`,o:[`2022 to 2023`,`2020 to 2021`,`2021 to 2022`,`2023 to 2024`],a:0,e:`2020→2021: 24 ÷ 214 = 11.2%. 2021→2022 is a fall. 2022→2023: 60 ÷ 181 = 33.1%. 2023→2024: 8 ÷ 241 = 3.3%. The greatest is 2022 to 2023.`},
+{s:1,t:'delhi',q:`What is the mean of Delhi's November PM2.5 over the nine years shown (nearest whole number)?`,o:[`220`,`225`,`229`,`238`],a:1,e:`Sum = 254 + 248 + 200 + 204 + 214 + 238 + 181 + 241 + 249 = 2029. Mean = 2029 ÷ 9 = 225.4, so 225.`},
+{s:1,t:'delhi',q:`What is the median of the nine yearly values in the table?`,o:[`214`,`241`,`225`,`238`],a:3,e:`Sorted: 181, 200, 204, 214, 238, 241, 248, 249, 254. The middle (5th) value is 238.`},
+{s:1,q:`Delhi's PM2.5 averaged 249 µg/m³ in November 2024, and stubble burning contributed about 19% of it. To the nearest whole number, how many µg/m³ came from stubble burning?`,o:[`19`,`52`,`47`,`59`],a:2,e:`19% of 249 = 0.19 × 249 = 47.3, so about 47 µg/m³.`},
+{s:1,q:`A 24-hour guideline value for PM2.5 is 15 µg/m³ (WHO, 2021). Delhi's November 2024 average was 249 µg/m³. About how many times the guideline value was this?`,o:[`17 times`,`9 times`,`12 times`,`25 times`],a:0,e:`249 ÷ 15 = 16.6, which is about 17 times.`},
+{s:1,q:`A train 250 m long passes a signal post in 10 seconds. How long is a tunnel that it crosses completely in 30 seconds?`,o:[`400 m`,`600 m`,`500 m`,`750 m`],a:2,e:`Speed = 250 ÷ 10 = 25 m/s. In 30 s it covers 750 m, which is the train plus the tunnel. Tunnel = 750 − 250 = 500 m.`},
+{s:1,q:`E20 petrol has 20% ethanol. A depot wants to make 60 litres of E20 by mixing E10 (10% ethanol) and E25 (25% ethanol). How many litres of E25 are needed?`,o:[`20 L`,`30 L`,`45 L`,`40 L`],a:3,e:`E10 : E25 = (25 − 20) : (20 − 10) = 5 : 10 = 1 : 2. Of 60 L, E25 = 2/3 × 60 = 40 L.`},
+{s:1,q:`A rooftop solar system costs ₹3,00,000 after a 40% subsidy on the listed price. What was the listed price?`,o:[`₹4,20,000`,`₹4,50,000`,`₹5,00,000`,`₹5,40,000`],a:2,e:`After a 40% subsidy, the customer pays 60% of the listed price. Listed price = 3,00,000 ÷ 0.6 = ₹5,00,000.`},
+{s:1,q:`6 workers install 12 rooftop systems in 8 days. How many days will 4 workers take to install 18 systems, working at the same rate?`,o:[`12 days`,`16 days`,`24 days`,`18 days`],a:3,e:`Work per worker per day = 12 ÷ (6 × 8) = 0.25 systems. 4 workers do 1 system per day. 18 systems take 18 days.`},
+{s:1,q:`<b>Statements:</b> All wind turbines are machines. Some machines are renewable. No renewable thing pollutes.<br><b>Conclusions:</b><br>I. Some machines do not pollute.<br>II. Some wind turbines are renewable.<br>III. No wind turbine pollutes.<br>Which of the conclusions follow?`,o:[`Only II follows`,`Only I follows`,`I and III follow`,`None follows`],a:1,e:`Some machines are renewable and nothing renewable pollutes, so some machines do not pollute: I follows. The renewable machines need not be wind turbines, so II and III do not follow.`},
+{s:1,q:`In November, a city had 12 "Severe" days out of 30. Two different days are chosen one after the other without replacement. What is the probability that both are "Severe"?`,o:[`4/25`,`22/145`,`11/75`,`2/5`],a:1,e:`P = 12/30 × 11/29 = 132/870 = 22/145. Using 12/30 twice (4/25) would be the answer with replacement.`},
+{s:1,q:`A rectangular solar field has a perimeter of 360 m, and its length and breadth are in the ratio 5 : 4. What is its area?`,o:[`6,400 m²`,`8,000 m²`,`7,200 m²`,`9,000 m²`],a:1,e:`Let the sides be 5x and 4x. Perimeter = 2 × 9x = 18x = 360, so x = 20. Sides are 100 m and 80 m. Area = 8,000 m².`},
+{s:1,q:`How many different arrangements of all the letters of the word SOLAR are there in which the two vowels O and A stay together?`,o:[`24`,`72`,`48`,`120`],a:2,e:`Treat OA as one block. Then there are 4 units (S, L, R and the block), arranged in 4! = 24 ways. The vowels can swap inside the block in 2 ways. Total = 48.`},
+{s:1,q:`What comes next in the series? 1, 2, 4, 7, 11, 16, ?`,o:[`20`,`21`,`23`,`22`],a:3,e:`The differences are 1, 2, 3, 4, 5, so the next difference is 6. 16 + 6 = 22.`},
+
+/* ---------- Section 3: Domain 3, Science (41-60) ---------- */
+{s:2,q:`A farmer burns 500 kg of straw that is 36% carbon by mass. Assuming all the carbon becomes CO<sub>2</sub>, what mass of CO<sub>2</sub> is released? (C = 12, O = 16)`,o:[`180 kg`,`495 kg`,`660 kg`,`1,320 kg`],a:2,e:`Carbon = 0.36 × 500 = 180 kg. C + O<sub>2</sub> → CO<sub>2</sub>: 12 kg of carbon gives 44 kg of CO<sub>2</sub>. So 180 kg gives 180 × 44 ÷ 12 = 660 kg.`},
+{s:2,q:`Unpolluted rainwater is slightly acidic, with a pH of about 5.6. This is mainly because it contains dissolved:`,o:[`sulphur dioxide`,`carbon dioxide`,`nitrogen`,`ozone`],a:1,e:`Carbon dioxide dissolves in rainwater to form a weak acid, carbonic acid, giving a pH of about 5.6. Acid rain has a lower pH because of SO<sub>2</sub> and nitrogen oxides.`},
+{s:2,q:`Coal containing 2% sulphur by mass burns: S + O<sub>2</sub> → SO<sub>2</sub>. What mass of SO<sub>2</sub> forms when 500 kg of this coal burns completely, if all the sulphur is converted? (S = 32, O = 16)`,o:[`10 kg`,`32 kg`,`64 kg`,`20 kg`],a:3,e:`Sulphur = 0.02 × 500 = 10 kg. 32 kg of S gives 64 kg of SO<sub>2</sub>, so 10 kg gives 20 kg.`},
+{s:2,q:`CO<sub>2</sub> + Ca(OH)<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O. What mass of CaCO<sub>3</sub> forms when 4.4 g of CO<sub>2</sub> is absorbed completely? (Ca = 40, C = 12, O = 16)`,o:[`4.4 g`,`10 g`,`44 g`,`100 g`],a:1,e:`4.4 g of CO<sub>2</sub> = 4.4 ÷ 44 = 0.1 mol. This gives 0.1 mol of CaCO<sub>3</sub>. Mass = 0.1 × 100 = 10 g.`},
+{s:2,q:`2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O. What mass of water forms when 4 kg of hydrogen burns completely in oxygen? (H = 1, O = 16)`,o:[`18 kg`,`72 kg`,`144 kg`,`36 kg`],a:3,e:`4 kg of H<sub>2</sub> = 2 kmol (molar mass 2). It forms 2 kmol of water. Mass = 2 × 18 = 36 kg.`},
+{s:2,q:`Polythene is made from ethene, C<sub>2</sub>H<sub>4</sub>, by addition polymerisation. What is the molar mass of a polythene chain made of 1,000 ethene units? (C = 12, H = 1)`,o:[`2,800 g/mol`,`14,000 g/mol`,`28,000 g/mol`,`280,000 g/mol`],a:2,e:`Molar mass of C<sub>2</sub>H<sub>4</sub> = 28 g/mol. In addition polymerisation nothing is lost, so 1,000 units = 28,000 g/mol.`},
+{s:2,q:`An electric car has a 40 kWh battery and uses 0.16 kWh per kilometre. How far can it travel on one full charge?`,o:[`250 km`,`160 km`,`200 km`,`640 km`],a:0,e:`Range = 40 ÷ 0.16 = 250 km.`},
+{s:2,q:`A rooftop solar system rated at 5 kW receives the equivalent of 5 hours of full sunshine a day and delivers 80% of its rated output overall. How many units (kWh) does it supply in 30 days?`,o:[`750`,`600`,`500`,`120`],a:1,e:`Daily = 5 kW × 5 h × 0.8 = 20 kWh. In 30 days = 600 kWh (units). The figure 750 forgets the 80%.`},
+{s:2,q:`A coal power station emits 0.9 kg of CO<sub>2</sub> for every kWh it generates. If 2,000 kWh of coal electricity per day is replaced by solar, how many tonnes of CO<sub>2</sub> are avoided in 30 days?`,o:[`5.4`,`18`,`54`,`540`],a:2,e:`Per day = 2,000 × 0.9 = 1,800 kg. In 30 days = 54,000 kg = 54 tonnes.`},
+{s:2,q:`The concentration of CO<sub>2</sub> in the atmosphere rises from 280 ppm to 420 ppm. What is the percentage increase?`,o:[`50%`,`33⅓%`,`40%`,`150%`],a:0,e:`Increase = 420 − 280 = 140 ppm. 140 ÷ 280 × 100 = 50%, taking the starting value as the base.`},
+{s:2,q:`A 2 kW electric heater warms 100 kg of water from 25 °C to 65 °C. How long does it take if all the heat goes into the water? (Specific heat of water = 4200 J/kg·°C)`,o:[`70 minutes`,`2 hours`,`2 hours 20 minutes`,`4 hours`],a:2,e:`Heat needed = 100 × 4200 × 40 = 16,800,000 J. Time = 16,800,000 ÷ 2000 = 8,400 s = 140 minutes = 2 hours 20 minutes.`},
+{s:2,q:`Air of mass 2,000 kg passes a wind turbine every second at a speed of 10 m/s. What is the kinetic energy carried by this air per second?`,o:[`10 kW`,`100 kW`,`200 kW`,`1,000 kW`],a:1,e:`KE = ½ m v² = ½ × 2000 × 10² = 100,000 J each second, which is 100 kW. A real turbine can capture only part of this.`},
+{s:2,q:`A 9 W LED bulb replaces an old 60 W bulb. If it is used for 5 hours a day for 30 days and electricity costs ₹7 per unit, how much money is saved?`,o:[`₹31.50`,`₹53.55`,`₹63`,`₹90.30`],a:1,e:`Power saved = 51 W. Energy saved = 51 × 150 h = 7,650 Wh = 7.65 units. Saving = 7.65 × 7 = ₹53.55.`},
+{s:2,q:`An electric car accelerates uniformly from rest to 108 km/h in 10 s. What is its acceleration?`,o:[`3 m/s²`,`10.8 m/s²`,`1.08 m/s²`,`30 m/s²`],a:0,e:`108 km/h = 108 × 5/18 = 30 m/s. Acceleration = 30 ÷ 10 = 3 m/s².`},
+{s:2,q:`Which of these fertilisers has the highest percentage of nitrogen by mass? (N = 14, H = 1, C = 12, O = 16, S = 32, K = 39)`,o:[`Ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>`,`Ammonium sulphate, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>`,`Potassium nitrate, KNO<sub>3</sub>`,`Urea, CO(NH<sub>2</sub>)<sub>2</sub>`],a:3,e:`Urea: 28 ÷ 60 = 46.7%. Ammonium nitrate: 28 ÷ 80 = 35%. Ammonium sulphate: 28 ÷ 132 = 21.2%. Potassium nitrate: 14 ÷ 101 = 13.9%.`},
+{s:2,t:'ph',q:`Compared with sample A, the concentration of H<sup>+</sup> ions in sample C is:`,o:[`10 times higher`,`20 times higher`,`100 times higher`,`1,000 times higher`],a:2,e:`The pH differs by 2 units (5.6 and 3.6), and each unit is a factor of 10. So the H<sup>+</sup> concentration in C is 10² = 100 times that in A.`},
+{s:2,g:'perkm',q:`A petrol car and an electric car each travel 15,000 km in a year. By how many kilograms is the petrol car's CO<sub>2</sub> emission higher? (Use the values in the graph.)`,o:[`90 kg`,`9,000 kg`,`450 kg`,`900 kg`],a:3,e:`Difference = 120 − 60 = 60 g/km. Over 15,000 km = 900,000 g = 900 kg.`},
+{s:2,g:'mix',q:`The state generates 40,000 GWh a year. If coal's share falls by 11 percentage points and solar takes up all of that, how much electricity will solar then supply?`,o:[`12,400 GWh`,`8,000 GWh`,`4,400 GWh`,`13,200 GWh`],a:0,e:`Solar's share becomes 20% + 11% = 31%. 31% of 40,000 = 12,400 GWh.`},
+{s:2,q:`Three sealed jars are kept for 6 hours.<br>Jar A: a green plant in light.<br>Jar B: a green plant in the dark.<br>Jar C: no plant, in light.<br>The CO<sub>2</sub> level falls in A, rises in B and does not change in C. Which conclusion is best supported?`,o:[`Plants never take in CO<sub>2</sub>.`,`Light alone lowers the CO<sub>2</sub> level in a sealed jar.`,`CO<sub>2</sub> levels change in sealed jars even without plants.`,`A green plant takes in CO<sub>2</sub> in light and gives out CO<sub>2</sub> in the dark.`],a:3,e:`Jar C shows that light alone does not change CO<sub>2</sub>. The fall in A (light) and rise in B (dark) show the plant takes in CO<sub>2</sub> by photosynthesis in light and releases it by respiration in the dark.`},
+{s:2,q:`16 g of methane burns completely: CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O. What volume of CO<sub>2</sub> is formed at STP? (C = 12, H = 1; molar volume at STP = 22.4 L)`,o:[`11.2 L`,`22.4 L`,`44.8 L`,`44 L`],a:1,e:`16 g of CH<sub>4</sub> = 1 mol, which gives 1 mol of CO<sub>2</sub>. At STP, 1 mol occupies 22.4 L.`}
+];
+</script>
+
+<script>
+(function(){
+const KEY='apu-chem-mock-6-hard-v1';
+const TOTAL_MS=3*60*60*1000;
+const N=Q.length;
+const $=id=>document.getElementById(id);
+let S=null,timer=null,filter='all';
+
+/* passage ranges, e.g. "questions 1-5" */
+const PR={};
+Q.forEach((q,i)=>{if(q.p){if(!PR[q.p])PR[q.p]=[i,i];else PR[q.p][1]=i;}});
+
+function sGet(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function sSet(){try{localStorage.setItem(KEY,JSON.stringify({ans:S.ans,flag:S.flag,cur:S.cur,startAt:S.startAt,endAt:S.endAt}))}catch(e){}}
+function sDel(){try{localStorage.removeItem(KEY)}catch(e){}}
+function hms(ms){ms=Math.max(0,ms);const t=Math.floor(ms/1000);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function show(id){['start','exam','result'].forEach(x=>{$(x).hidden=(x!==id)});window.scrollTo(0,0);}
+function answered(){return S.ans.filter(x=>x>=0).length;}
+
+function tableHTML(k){
+  const t=TABLES[k];
+  return `<div class="tbl-wrap"><table class="dt"><caption>${t.caption}</caption><thead><tr>${t.head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td class="num">${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function graphHTML(k){
+  const g=GRAPHS[k];
+  if(g.type==='pie'){
+    let acc=0;const stops=g.data.map((d,i)=>{const a=acc;acc+=d[1];return `var(--c${i+1}) ${a}% ${acc}%`;}).join(',');
+    const lab=g.caption+': '+g.data.map(d=>d[0]+' '+d[1]+'%').join(', ');
+    return `<figure class="gr" role="img" aria-label="${lab}"><figcaption>${g.caption}</figcaption><div class="pie-wrap"><div class="pie" style="background:conic-gradient(${stops})"></div><ul class="pie-leg">${g.data.map((d,i)=>`<li><i style="background:var(--c${i+1})"></i><span>${d[0]}</span><b>${d[1]}%</b></li>`).join('')}</ul></div></figure>`;
+  }const mx=Math.max.apply(null,g.data.map(d=>d[1]));
+  const lab=g.caption+': '+g.data.map(d=>d[0]+' '+d[1]).join(', ');
+  return `<figure class="gr" role="img" aria-label="${lab}"><figcaption>${g.caption}</figcaption>${g.data.map(d=>`<div class="gr-row"><span class="gr-l">${d[0]}</span><span class="gr-t"><span class="gr-b" style="width:${(d[1]/mx*100).toFixed(1)}%"></span></span><span class="gr-v">${d[1]}</span></div>`).join('')}</figure>`;
+}
+function passageHTML(key){
+  const r=PR[key];
+  return `<div class="passage"><p class="plabel">${PASSAGES[key].title} · questions ${r[0]+1}–${r[1]+1}</p><p>${PASSAGES[key].text}</p></div>`;
+}
+
+/* ---------- Start ---------- */
+function renderStart(){
+  const saved=sGet();
+  const ok=saved&&Array.isArray(saved.ans)&&saved.ans.length===N&&saved.endAt>Date.now();
+  if(saved&&!ok)sDel();
+  $('resumeBox').hidden=!ok;
+  $('startActions').hidden=!!ok;
+  if(ok){
+    const a=saved.ans.filter(x=>x>=0).length;
+    $('resumeText').textContent='You have a test in progress: '+a+' of '+N+' answered, '+hms(saved.endAt-Date.now())+' left.';
+  }
+}
+function begin(resume){
+  if(resume){
+    const sv=sGet();
+    S={ans:sv.ans,flag:sv.flag||Array(N).fill(false),cur:Math.min(N-1,Math.max(0,sv.cur||0)),startAt:sv.startAt,endAt:sv.endAt,done:false};
+  }else{
+    const now=Date.now();
+    S={ans:Array(N).fill(-1),flag:Array(N).fill(false),cur:0,startAt:now,endAt:now+TOTAL_MS,done:false};
+    sSet();
+  }
+  show('exam');
+  drawAll();
+  clearInterval(timer);
+  timer=setInterval(tick,1000);
+  tick();
+}
+
+/* ---------- Exam ---------- */
+function tick(){
+  if(!S||S.done)return;
+  const left=S.endAt-Date.now();
+  if(left<=0){finish(true);return;}
+  const t=$('timer');
+  t.textContent=hms(left);
+  t.classList.toggle('warn',left<10*60*1000);
+}
+function renderQ(){
+  const i=S.cur,q=Q[i];
+  let h=`<div class="qmeta"><span>Question ${i+1} of ${N} · ${SECTIONS[q.s].name}</span><button type="button" class="flagbtn${S.flag[i]?' on':''}" id="flagBtn" aria-pressed="${S.flag[i]?'true':'false'}">${S.flag[i]?'Marked for review':'Mark for review'}</button></div>`;
+  if(q.p)h+=passageHTML(q.p);
+  if(q.t)h+=tableHTML(q.t);
+  if(q.g)h+=graphHTML(q.g);
+  h+=`<p class="qtext">${q.q}</p><div class="opts" role="radiogroup" aria-label="Answer options">`;
+  q.o.forEach((o,k)=>{
+    h+=`<label class="opt${S.ans[i]===k?' sel':''}"><input type="radio" name="opt" value="${k}"${S.ans[i]===k?' checked':''}><span class="key">${'ABCD'[k]}</span><span class="txt">${o}</span></label>`;
+  });
+  h+=`</div><div class="qfoot"><button type="button" class="linkbtn" id="clearBtn"${S.ans[i]<0?' disabled':''}>Clear answer</button></div>`;
+  $('qCard').innerHTML=h;
+}
+function renderTabs(){
+  $('tabs').innerHTML=SECTIONS.map((sec,si)=>{
+    let a=0;for(let i=sec.from;i<=sec.to;i++)if(S.ans[i]>=0)a++;
+    const on=Q[S.cur].s===si;
+    return `<button type="button" class="tab${on?' on':''}" data-s="${si}"${on?' aria-current="true"':''}>${sec.short}<span class="cnt">${a}/${sec.to-sec.from+1}</span></button>`;
+  }).join('');
+}
+function renderPal(){
+  let h='';
+  SECTIONS.forEach(sec=>{
+    h+=`<div class="pal-sec"><p class="pal-title">${sec.name}</p><div class="pal-grid">`;
+    for(let i=sec.from;i<=sec.to;i++){
+      const c=['pn'];
+      if(S.ans[i]>=0)c.push('ans');
+      if(S.flag[i])c.push('flag');
+      if(i===S.cur)c.push('cur');
+      h+=`<button type="button" class="${c.join(' ')}" data-i="${i}" aria-label="Question ${i+1}${S.ans[i]>=0?', answered':', not answered'}${S.flag[i]?', marked for review':''}">${i+1}</button>`;
+    }
+    h+='</div></div>';
+  });
+  $('pal').innerHTML=h;
+}
+function updateCounts(){$('ansCount').textContent=answered()+' of '+N+' answered';}
+function updateNav(){
+  $('prevBtn').disabled=S.cur===0;
+  $('nextBtn').textContent=S.cur===N-1?'Finish':'Next';
+}
+function drawAll(){renderQ();renderTabs();renderPal();updateCounts();updateNav();}
+function afterChange(){renderTabs();renderPal();updateCounts();sSet();}
+function go(i){S.cur=Math.max(0,Math.min(N-1,i));drawAll();sSet();window.scrollTo(0,0);}
+function pick(k){
+  if(k>=Q[S.cur].o.length)return;
+  S.ans[S.cur]=k;
+  document.querySelectorAll('#qCard .opt').forEach((l,j)=>{l.classList.toggle('sel',j===k);l.querySelector('input').checked=(j===k);});
+  $('clearBtn').disabled=false;
+  afterChange();
+}
+function openConfirm(){
+  const a=answered(),f=S.flag.filter(Boolean).length;
+  $('cBody').innerHTML=`You have answered <strong>${a}</strong> of ${N} questions. <strong>${N-a}</strong> ${N-a===1?'is':'are'} unanswered${f?` and <strong>${f}</strong> ${f===1?'is':'are'} marked for review`:''}. Time left: <strong>${hms(S.endAt-Date.now())}</strong>. You cannot change answers after submitting.`;
+  $('confirm').hidden=false;
+  $('keepBtn').focus();
+}
+
+/* ---------- Result ---------- */
+function finish(auto){
+  clearInterval(timer);
+  S.done=true;
+  sDel();
+  $('confirm').hidden=true;
+  renderResult(auto);
+  show('result');
+}
+function renderResult(auto){
+  const sc=SECTIONS.map(()=>0);
+  let correct=0,wrong=0,skip=0;
+  Q.forEach((q,i)=>{
+    if(S.ans[i]<0)skip++;
+    else if(S.ans[i]===q.a){correct++;sc[q.s]++;}
+    else wrong++;
+  });
+  $('autoBanner').hidden=!auto;
+  $('scoreBig').textContent=correct+' / '+N;
+  $('scorePct').textContent=Math.round(correct/N*100)+'%';
+  const used=Math.min(Date.now(),S.endAt)-S.startAt;
+  $('stats').innerHTML=`<div><dt>Correct</dt><dd>${correct}</dd></div><div><dt>Wrong</dt><dd>${wrong}</dd></div><div><dt>Skipped</dt><dd>${skip}</dd></div><div><dt>Time used</dt><dd>${hms(used)}</dd></div>`;
+  $('secBars').innerHTML=SECTIONS.map((sec,si)=>{
+    const tot=sec.to-sec.from+1;
+    return `<div class="secrow"><span>${sec.name}</span><span class="v">${sc[si]} / ${tot}</span><div class="track"><div class="fill" style="width:${Math.round(sc[si]/tot*100)}%"></div></div></div>`;
+  }).join('');
+  let w=0;sc.forEach((v,i)=>{if(v<sc[w])w=i;});
+  const spread=Math.max(...sc)-Math.min(...sc);
+  $('focusLine').textContent=spread===0?'Your three sections scored evenly. Read the explanations for every question you missed.':'Focus next on '+SECTIONS[w].name+'. Start the review below with the questions you got wrong in that section.';
+  filter='all';
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f==='all'));
+  renderReview();
+}
+function renderReview(){
+  let h='',shown=0;
+  Q.forEach((q,i)=>{
+    const u=S.ans[i];
+    const st=u<0?'skip':(u===q.a?'ok':'bad');
+    if(filter!=='all'&&st!==filter)return;
+    shown++;
+    const label=st==='ok'?'Correct':(st==='bad'?'Wrong':'Skipped');
+    h+=`<article class="rv"><div class="rv-top"><strong>Question ${i+1}</strong><span>${SECTIONS[q.s].short}</span><span class="pill ${st}">${label}</span></div>`;
+    if(q.p)h+=`<details><summary>Show ${PASSAGES[q.p].title.split(' · ')[0].toLowerCase()}</summary>${passageHTML(q.p)}</details>`;
+    if(q.t)h+=tableHTML(q.t);
+    if(q.g)h+=graphHTML(q.g);
+    h+=`<p class="qtext">${q.q}</p><div class="opts">`;
+    q.o.forEach((o,k)=>{
+      let c='opt',tag='';
+      if(k===q.a){c+=' correct';tag=k===u?'Your answer · correct':'Correct answer';}
+      else if(k===u){c+=' wrong';tag='Your answer';}
+      h+=`<div class="${c}"><span class="key">${'ABCD'[k]}</span><span class="txt">${o}${tag?`<span class="tag">${tag}</span>`:''}</span></div>`;
+    });
+    h+=`</div><div class="expl"><b>Explanation.</b> ${q.e}</div></article>`;
+  });
+  $('review').innerHTML=shown?h:'<p class="empty">Nothing to show for this filter.</p>';
+}
+
+/* ---------- Events ---------- */
+$('startBtn').addEventListener('click',()=>begin(false));
+$('resumeBtn').addEventListener('click',()=>begin(true));
+$('freshBtn').addEventListener('click',()=>{sDel();begin(false);});
+$('qCard').addEventListener('change',e=>{if(e.target&&e.target.name==='opt')pick(+e.target.value);});
+$('qCard').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='flagBtn'){S.flag[S.cur]=!S.flag[S.cur];renderQ();afterChange();$('flagBtn').focus();}
+  else if(t.id==='clearBtn'){S.ans[S.cur]=-1;renderQ();afterChange();}
+});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i);});
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  const si=+b.dataset.s;
+  if(Q[S.cur].s!==si)go(SECTIONS[si].from);
+});
+$('prevBtn').addEventListener('click',()=>go(S.cur-1));
+$('nextBtn').addEventListener('click',()=>{if(S.cur===N-1)openConfirm();else go(S.cur+1);});
+$('submitBtn').addEventListener('click',openConfirm);
+$('submitBtn2').addEventListener('click',openConfirm);
+$('keepBtn').addEventListener('click',()=>{$('confirm').hidden=true;});
+$('doSubmit').addEventListener('click',()=>finish(false));
+$('retakeBtn').addEventListener('click',()=>{sDel();S=null;renderStart();show('start');});
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]');if(!b)return;
+  filter=b.dataset.f;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  renderReview();
+});
+document.addEventListener('keydown',e=>{
+  if(!S||S.done||$('exam').hidden)return;
+  if(!$('confirm').hidden){if(e.key==='Escape')$('confirm').hidden=true;return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(['1','2','3','4'].indexOf(e.key)>=0){pick(+e.key-1);return;}
+  const t=e.target;
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!(t&&t.tagName==='INPUT')){
+    go(e.key==='ArrowRight'?S.cur+1:S.cur-1);
+  }
+});
+
+renderStart();
+show('start');
+})();
+</script>
+
+</body></html>
